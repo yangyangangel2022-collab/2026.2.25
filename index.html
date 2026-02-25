@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI每日情报 · 2026.2.25</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0c14;
+    --surface: #111320;
+    --surface2: #161928;
+    --border: rgba(255,255,255,0.07);
+    --text: #e2e6f8;
+    --text-muted: #8892b0;
+    --purple: #a78bfa;
+    --blue: #60a5fa;
+    --deep-blue: #3b82f6;
+    --green: #22c55e;
+    --cyan: #2dd4bf;
+    --sky: #38bdf8;
+    --anchor-blue: #60a5fa;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ─── HEADER ─── */
+  .header {
+    text-align: center;
+    padding: 48px 20px 32px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, rgba(103,126,234,0.06) 0%, transparent 100%);
+  }
+
+  .header-badge {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--blue);
+    border: 1px solid rgba(96,165,250,0.5);
+    padding: 4px 14px;
+    border-radius: 24px;
+    margin-bottom: 18px;
+  }
+
+  .header h1 {
+    font-size: clamp(2rem, 6vw, 3.4rem);
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin-bottom: 14px;
+  }
+
+  @keyframes gradientFlow {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .gradient-text {
+    background: linear-gradient(90deg, #667eea, #764ba2, #a78bfa, #60a5fa, #3b82f6, #667eea);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientFlow 8s ease infinite;
+  }
+
+  .header-meta {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    font-size: 15px;
+    color: #a5b4fc;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* ─── LAYOUT ─── */
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px 20px 60px;
+  }
+
+  /* ─── SECTION ─── */
+  .section {
+    margin-bottom: 24px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .section-toggle {
+    width: 100%;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: inherit;
+    text-align: left;
+    transition: background 0.2s;
+  }
+
+  .section-toggle:hover {
+    background: rgba(255,255,255,0.03);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .section-icon {
+    font-size: 28px;
+    line-height: 1;
+  }
+
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.5;
+    margin-bottom: 3px;
+  }
+
+  .section-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .chevron {
+    color: var(--text-muted);
+    font-size: 18px;
+    transition: transform 0.3s;
+    flex-shrink: 0;
+  }
+
+  .section.open .chevron { transform: rotate(180deg); }
+
+  .section-body {
+    display: none;
+    padding: 0 24px 28px;
+    border-top: 1px solid var(--border);
+  }
+
+  .section.open .section-body { display: block; }
+
+  /* ─── META INSIGHT SECTION ─── */
+  .s-meta .section-label { color: var(--purple); }
+  .s-meta .section-body { background: var(--surface); }
+
+  .meta-card {
+    background: var(--surface2);
+    border-left: 4px solid var(--purple);
+    border-radius: 0 10px 10px 0;
+    padding: 18px 20px;
+    margin-top: 20px;
+  }
+
+  .meta-card h4 {
+    font-size: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    text-transform: uppercase;
+    color: var(--purple);
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    opacity: 0.8;
+  }
+
+  .meta-card ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .meta-card ul li {
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-size: 14px;
+    color: #c8cfe8;
+    line-height: 1.6;
+  }
+
+  .meta-card ul li:last-child { border-bottom: none; }
+
+  .meta-card ul li::before {
+    content: '→ ';
+    color: var(--purple);
+    font-weight: bold;
+  }
+
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-right: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+  }
+
+  .tag-warning { background: rgba(239,68,68,0.15); color: #f87171; }
+  .tag-tip { background: rgba(167,139,250,0.15); color: var(--purple); }
+  .tag-now { background: rgba(96,165,250,0.15); color: var(--blue); }
+
+  /* ─── NEWS ITEM (v2.24 扁平设计) ─── */
+  .news-item {
+    margin-bottom: 36px;
+    padding-bottom: 28px;
+    padding-left: 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    border-left: 4px solid;
+  }
+
+  .news-item:last-child { border-bottom: none; margin-bottom: 0; }
+
+  .news-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+    margin-top: 28px;
+  }
+
+  .score-badge {
+    flex-shrink: 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.06);
+    color: #fff;
+  }
+
+  .news-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #f0f2ff;
+    line-height: 1.4;
+  }
+
+  .news-title a {
+    color: inherit;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+
+  .news-title a:hover { opacity: 0.75; text-decoration: underline; }
+
+  .source-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  /* ─── FACT GRID ─── */
+  .fact-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-top: 14px;
+  }
+
+  .fact-col { padding: 0; }
+
+  .fact-col h4 {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+    opacity: 0.85;
+  }
+
+  .fact-col p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #d4d8e8;
+  }
+
+  /* ─── Section Colors ─── */
+  .s-industry .section-label { color: var(--blue); }
+  .s-industry .news-item { border-left-color: var(--blue); }
+  .s-industry .fact-col h4 { color: var(--blue); }
+
+  .s-invest .section-label { color: var(--deep-blue); }
+  .s-invest .news-item { border-left-color: var(--deep-blue); }
+  .s-invest .fact-col h4 { color: var(--deep-blue); }
+
+  .s-tech .section-label { color: var(--green); }
+  .s-tech .news-item { border-left-color: var(--green); }
+  .s-tech .fact-col h4 { color: var(--green); }
+
+  .s-product .section-label { color: var(--cyan); }
+  .s-product .news-item { border-left-color: var(--cyan); }
+  .s-product .fact-col h4 { color: var(--cyan); }
+
+  .s-edu .section-label { color: var(--sky); }
+  .s-edu .news-item { border-left-color: var(--sky); }
+  .s-edu .fact-col h4 { color: var(--sky); }
+
+  /* ─── COLLAPSIBLE CARDS ─── */
+  .expand-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    cursor: pointer;
+    border: none;
+    background: none;
+    color: var(--text-muted);
+    padding: 6px 0;
+    margin-top: 10px;
+    transition: color 0.2s;
+  }
+
+  .expand-btn:hover { color: var(--text); }
+
+  .expand-content { display: none; margin-top: 10px; }
+  .expand-content.open { display: block; }
+
+  .startup-card {
+    border: 2px solid rgba(96,165,250,0.4);
+    background: rgba(96,165,250,0.05);
+    border-radius: 10px;
+    padding: 16px;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #c8d8f0;
+  }
+
+  .startup-card strong {
+    color: var(--blue);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .stock-card {
+    border: 2px solid rgba(34,197,94,0.4);
+    background: rgba(34,197,94,0.05);
+    border-radius: 10px;
+    padding: 16px;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #c8e8d0;
+    margin-top: 10px;
+  }
+
+  .stock-card h5 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--green);
+    margin-bottom: 10px;
+  }
+
+  .stock-score-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+
+  .stock-score-item {
+    padding: 3px 0;
+    font-size: 13px;
+    color: #b0c8b8;
+  }
+
+  .stock-logic {
+    margin-top: 12px;
+    font-size: 14px;
+    color: #c0d8c8;
+    line-height: 1.8;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 680px) {
+    .fact-grid { grid-template-columns: 1fr 1fr; }
+    .header { padding: 36px 16px 24px; }
+    .container { padding: 20px 14px 40px; }
+    .section-body { padding: 0 16px 24px; }
+    .news-item { padding-left: 14px; }
+    .section-toggle { padding: 16px 18px; }
+  }
+
+  @media (max-width: 420px) {
+    .fact-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ─── COUNT BADGES ─── */
+  .count-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--text-muted);
+    padding: 2px 9px;
+    border-radius: 20px;
+    margin-left: 8px;
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 16px 0 0;
+  }
+
+  /* ─── STATS FOOTER ─── */
+  .stats-footer {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .stat-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px 16px 20px;
+    text-align: center;
+  }
+
+  .stat-number {
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--blue);
+    line-height: 1;
+    margin-bottom: 12px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .stat-label {
+    font-size: 13px;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+  }
+
+  .footer-credit {
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-muted);
+    padding: 16px 0;
+    border-top: 1px solid var(--border);
+    letter-spacing: 0.5px;
+  }
+
+  /* ─── MOBILE RESPONSIVE (强化版) ─── */
+  @media (max-width: 860px) {
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .fact-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 680px) {
+    body { font-size: 14px; }
+    .header { padding: 32px 16px 22px; }
+    .header h1 { font-size: 2rem; }
+    .header-meta { font-size: 12px; gap: 14px; }
+    .header-badge { font-size: 9px; letter-spacing: 1px; }
+    .container { padding: 16px 12px 20px; }
+    .stats-footer { padding: 0 12px 40px; }
+    .stats-grid { gap: 10px; }
+    .stat-card { padding: 20px 10px 16px; border-radius: 10px; }
+    .stat-number { font-size: 36px; }
+    .stat-label { font-size: 12px; }
+    .section { margin-bottom: 14px; border-radius: 10px; }
+    .section-body { padding: 0 14px 20px; }
+    .section-toggle { padding: 14px 16px; }
+    .section-icon { font-size: 22px; }
+    .section-title { font-size: 18px; }
+    .section-label { font-size: 10px; }
+    .news-item { padding-left: 12px; margin-bottom: 28px; padding-bottom: 22px; }
+    .news-header { gap: 8px; margin-top: 20px; margin-bottom: 10px; }
+    .news-title { font-size: 15px; }
+    .score-badge { font-size: 11px; padding: 2px 7px; }
+    .fact-grid { grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
+    .fact-col h4 { font-size: 11px; }
+    .fact-col p { font-size: 13px; line-height: 1.7; }
+    .meta-card { padding: 14px 14px; margin-top: 14px; }
+    .meta-card h4 { font-size: 11px; }
+    .meta-card ul li { font-size: 13px; }
+    .startup-card { font-size: 13px; padding: 12px; }
+    .stock-card { font-size: 13px; padding: 12px; }
+    .stock-score-item { font-size: 12px; }
+    .expand-btn { font-size: 11px; }
+    .tag { font-size: 10px; padding: 1px 6px; }
+    .count-pill { font-size: 10px; padding: 1px 7px; }
+    .source-tag { font-size: 10px; }
+    .footer-credit { font-size: 12px; }
+  }
+
+  @media (max-width: 420px) {
+    .fact-grid { grid-template-columns: 1fr; gap: 12px; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .stat-number { font-size: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-badge">LIVE · AI INTELLIGENCE DAILY</div>
+  <h1><span class="gradient-text">AI每日情报</span></h1>
+  <div class="header-meta">
+    <span>2026.2.25</span>
+    <span>实时抓取</span>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- ====== 板块1: META_INSIGHT ====== -->
+  <div class="section s-meta open">
+    <button class="section-toggle" onclick="toggleSection(this)">
+      <div class="section-header">
+        <span class="section-icon">💡</span>
+        <div>
+          <div class="section-label">META_INSIGHT</div>
+          <div class="section-title">元洞察</div>
+
+        </div>
+      </div>
+      <span class="chevron">▼</span>
+    </button>
+    <div class="section-body">
+
+      <div class="meta-card">
+        <h4>📡 今日趋势扫描</h4>
+        <ul>
+          <li><span class="tag tag-now">头条</span>今日（2.25）是Nvidia Q4 FY2026财报日，市场预期营收$66B、同增68%，Blackwell需求"疯狂"——这是衡量整个AI基础设施周期健康度的最关键单一事件。</li>
+          <li><span class="tag tag-now">热点</span>Meta宣布与AMD签订最高<strong>$1000亿</strong>芯片协议，Meta将获AMD最多10%股权（认股权证），AMD股价盘前涨逾11%——算力争夺进入"多核心"时代，Nvidia垄断地位首次受到系统性挑战。</li>
+          <li><span class="tag tag-now">追踪</span>DeepSeek V4已于2月17日正式上线（农历新年），主打超长上下文编程；同期美方指控DeepSeek使用被禁止的Blackwell芯片训练——出口管制叙事持续升温。</li>
+          <li><span class="tag tag-now">融资</span>Anthropic完成史上次大私募轮：$300亿 Series G，估值$3800亿；OpenAI正推进$1000亿融资；AI头部公司估值与融资规模已完全脱离传统VC框架。</li>
+        </ul>
+      </div>
+
+      <div class="meta-card">
+        <h4>🔗 跨板块关联</h4>
+        <ul>
+          <li>Meta←→AMD芯片协议 → Nvidia垄断动摇 → AMD股价重估 → 国产GPU（壁仞/沐曦/燧原）融资窗口开启</li>
+          <li>Anthropic估值$3800亿 → AI应用层估值天花板抬升 → 国内大厂（智谱/月之暗面/百川）新一轮战略融资提速</li>
+          <li>DeepSeek V4编程强化 → Claude Code / GPT-5.3-Codex竞争白热化 → 编程辅助SaaS整体承压（Cursor面临格局重构）</li>
+        </ul>
+      </div>
+
+      <div class="meta-card">
+        <h4>🧭 创业方向建议</h4>
+        <ul>
+          <li><span class="tag tag-tip">短期</span>基于DeepSeek V4的百万上下文窗口，做代码仓库整体分析产品（Repo-as-context），切入企业遗留代码治理市场，Nvidia替代AI低门槛。</li>
+          <li><span class="tag tag-tip">中期</span>AMD+Meta生态：构建基于AMD MI540推理集群的替代云服务（inference-as-a-service），差异化于Nvidia CUDA生态，可获得更低采购成本。</li>
+          <li><span class="tag tag-tip">长期</span>MCP（Model Context Protocol）生态中间件：随MCP被Linux基金会接纳成为开放标准，构建企业级MCP服务器市场/安全网关，捕获Agent工作流落地红利。</li>
+        </ul>
+      </div>
+
+      <div class="meta-card">
+        <h4>⚠️ 风险预警</h4>
+        <ul>
+          <li><span class="tag tag-warning">风险1</span>Nvidia今日财报若指引低于预期（尤其2027年营收能见度），或触发AI基础设施相关股票系统性回调，A股AI算力板块将受波及。</li>
+          <li><span class="tag tag-warning">风险2</span>DeepSeek使用Blackwell芯片指控若坐实，中美AI出口管制对抗将显著升级，影响境内AI公司合规与算力获取，短期不确定性急剧上升。</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ====== 板块2: 行业动态 ====== -->
+  <div class="section s-industry">
+    <button class="section-toggle" onclick="toggleSection(this)">
+      <div class="section-header">
+        <span class="section-icon">📡</span>
+        <div>
+          <div class="section-label">INDUSTRY</div>
+          <div class="section-title">行业动态 <span class="count-pill">2</span></div>
+        </div>
+      </div>
+      <span class="chevron">▼</span>
+    </button>
+    <div class="section-body">
+
+      <!-- News 1 -->
+      <div class="news-item">
+        <div class="news-header">
+          <span class="score-badge">9.2</span>
+          <div>
+            <div class="news-title">
+              <a href="https://techcrunch.com/2026/02/24/meta-strikes-up-to-100b-amd-chip-deal-as-it-chases-personal-superintelligence/" target="_blank">
+                Meta签署最高$1000亿AMD芯片协议，获AMD最多10%股权，Nvidia垄断格局正式遭到系统性挑战
+              </a>
+            </div>
+            <div class="source-tag">TechCrunch / CNBC / Axios · 2026.02.24</div>
+          </div>
+        </div>
+        <div class="fact-grid">
+          <div class="fact-col">
+            <h4>What</h4>
+            <p>Meta与AMD签署多年期芯片协议，采购AMD MI540定制GPU支撑6吉瓦算力，首批出货预计2026年下半年开始；Meta同时获得160亿份AMD认股权证，AMD股价盘前涨逾11%。</p>
+          </div>
+          <div class="fact-col">
+            <h4>How</h4>
+            <p>协议采用"芯片换股权"创新结构：每达到算力出货里程碑，Meta解锁一批AMD股票权证；AMD若股价升至$600/股则全部解锁。AMD同时为Meta打造基于Helios机架架构的定制化推理系统。</p>
+          </div>
+          <div class="fact-col">
+            <h4>Why</h4>
+            <p>Meta 2026年资本支出高达$1350亿，需要分散对Nvidia的单一依赖；AMD的Helios是目前唯一可以系统性竞争Nvidia GB系列的替代方案，Meta也在为自研MTIA芯片延期做对冲。</p>
+          </div>
+          <div class="fact-col">
+            <h4>影响与行动</h4>
+            <p>Nvidia的CUDA"护城河"首次被超大规模用户以采购行动质疑。AI推理计算进入"多供应商"时代——对创业公司意味着未来可以更低成本构建大规模推理服务。</p>
+          </div>
+        </div>
+
+        <button class="expand-btn" onclick="toggleExpand(this)">💡 创业灵感 ▾</button>
+        <div class="expand-content">
+          <div class="startup-card">
+            <strong>做什么：</strong>基于AMD MI540的企业级AI推理托管服务（与Nvidia生态差异化）
+            <strong>切入点：</strong>利用AMD-Meta合作带来的成本优势，针对有"去CUDA化"合规或成本需求的金融、政府、医疗客户提供合规私有化推理云
+            <strong>为什么现在：</strong>AMD芯片进入大规模生产阶段（2H2026出货），AMD ROCM生态近两年加速改善，先发者可圈占稀缺客户资源
+          </div>
+        </div>
+
+        <button class="expand-btn" onclick="toggleExpand(this)">📈 股票联动 ▾</button>
+        <div class="expand-content">
+          <div class="stock-card">
+            <h5>【A股强关联标的】寒武纪(688256) 综合分4.3分 🔴</h5>
+            <div class="stock-score-label">评分明细：</div>
+            <div class="stock-score-item">• Logic(逻辑链): 5/5 — Meta-AMD协议证明大模型厂商正在主动寻找Nvidia替代，国内同理，寒武纪作为国产AI芯片龙头直接受益于"去英伟达"政策叙事强化</div>
+            <div class="stock-score-item">• Timing(时效): 4/5 — 海外同类事件当天，A股AI芯片板块情绪共振明显，具有短期催化价值</div>
+            <div class="stock-score-item">• Certainty(确定性): 4/5 — 国内政策方向一贯支持国产算力，该事件是全球性验证信号</div>
+            <div class="stock-score-item">• Position(地位): 4/5 — 寒武纪是国内唯一纯AI芯片上市公司，受益弹性最大</div>
+            <div class="stock-score-item">• Linkage(关联度): 4/5 — AMD股价涨11%已在A股盘前引发科创AI芯片板块联动预期</div>
+            <div class="stock-logic">
+              投资逻辑：Meta-AMD交易将"AI芯片供应商多元化"从概念落地为真实商业行为，国内算力政策方向与此高度一致。寒武纪作为最纯粹的国产AI推理芯片标的，在每一次类似的海外事件中均有情绪共振行情。<br><br>
+              核心风险在于：寒武纪现阶段营收规模较小，估值已较高，需关注其MLU系列在大模型推理端的实际落地进展，避免仅为情绪驱动的短期博弈。
+            </div>
+          </div>
+          <div class="stock-card" style="margin-top:10px">
+            <h5>【A股强关联标的】英维克(002837) 综合分4.0分 🔴</h5>
+            <div class="stock-score-label">评分明细：</div>
+            <div class="stock-score-item">• Logic(逻辑链): 4/5 — Meta 6GW数据中心扩建需要大量液冷/精密温控，国内数据中心建设同步扩张，温控设备订单前景明朗</div>
+            <div class="stock-score-item">• Timing(时效): 4/5 — 2026年为国内算力数据中心建设高峰期，订单能见度高</div>
+            <div class="stock-score-item">• Certainty(确定性): 4/5 — 算力基础设施投资具有高确定性，温控是刚需</div>
+            <div class="stock-score-item">• Position(地位): 4/5 — 精密温控液冷行业龙头，受益稳定</div>
+            <div class="stock-score-item">• Linkage(关联度): 3/5 — 与海外直接事件关联度略弱，更多是国内算力建设主线</div>
+            <div class="stock-logic">
+              每GW算力需要约$1-2亿的温控投资，Meta 6GW协议隐含$6-12亿温控需求。国内头部云厂商同步扩张，英维克在液冷和精密空调领域订单有望持续放量。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- News 2 -->
+      <div class="news-item">
+        <div class="news-header">
+          <span class="score-badge">8.8</span>
+          <div>
+            <div class="news-title">
+              <a href="https://www.cnbc.com/2026/02/20/openai-resets-spend-expectations-targets-around-600-billion-by-2030.html" target="_blank">
+                OpenAI下调算力目标：2030年总支出$6000亿（原$1.4万亿），同期预测营收$2800亿
+              </a>
+            </div>
+            <div class="source-tag">CNBC · 2026.02.20</div>
+          </div>
+        </div>
+        <div class="fact-grid">
+          <div class="fact-col">
+            <h4>What</h4>
+            <p>OpenAI向投资人澄清：2030年总算力支出目标约$6000亿，而非此前宣传的$1.4万亿；同年预测营收超$2800亿，消费端与企业端各占约一半。</p>
+          </div>
+          <div class="fact-col">
+            <h4>How</h4>
+            <p>$1.4万亿数字是"基础设施承诺"总量概念，而非直接支出；$6000亿才是OpenAI自身主导的实际资本支出，整体项目由多方（微软、软银等）共同出资。</p>
+          </div>
+          <div class="fact-col">
+            <h4>Why</h4>
+            <p>投资者对AI基础设施"泡沫"担忧升温，OpenAI需要澄清财务模型；同时$2800亿营收预测需要极大用户规模，也意味着ChatGPT和API定价将进一步向平民化走。</p>
+          </div>
+          <div class="fact-col">
+            <h4>影响与行动</h4>
+            <p>OpenAI"缩水"的$6000亿目标仍是天量，但叙事降温对AI概念股估值有边际压制。创业公司应关注$2800亿目标隐含的应用层机会——企业和消费双赛道均有$1400亿空间。</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ====== 板块3: 投资融资 ====== -->
+  <div class="section s-invest">
+    <button class="section-toggle" onclick="toggleSection(this)">
+      <div class="section-header">
+        <span class="section-icon">💰</span>
+        <div>
+          <div class="section-label">INVESTMENT</div>
+          <div class="section-title">投资融资 <span class="count-pill">2</span></div>
+        </div>
+      </div>
+      <span class="chevron">▼</span>
+    </button>
+    <div class="section-body">
+
+      <!-- News 3 -->
+      <div class="news-item">
+        <div class="news-header">
+          <span class="score-badge">9.5</span>
+          <div>
+            <div class="news-title">
+              <a href="https://techcrunch.com/2026/02/12/anthropic-raises-another-30-billion-in-series-g-with-a-new-value-of-380-billion/" target="_blank">
+                Anthropic完成史上次大私募：$300亿 Series G，估值$3800亿，年化营收$140亿
+              </a>
+            </div>
+            <div class="source-tag">TechCrunch / Crunchbase · 2026.02.12</div>
+          </div>
+        </div>
+        <div class="fact-grid">
+          <div class="fact-col">
+            <h4>What</h4>
+            <p>Anthropic完成$300亿融资，估值$3800亿（上轮$1830亿翻倍），成为有史以来第二大私募融资，仅次于OpenAI $400亿轮次。由GIC、Coatue主导，微软、Nvidia同步参与。</p>
+          </div>
+          <div class="fact-col">
+            <h4>How</h4>
+            <p>年化营收已超$140亿（运行率），企业客户占收入约80%；Claude Code编程工具收入超$25亿/年且2026年初以来每月翻倍；贡献全球GitHub公开提交量约4%。</p>
+          </div>
+          <div class="fact-col">
+            <h4>Why</h4>
+            <p>Anthropic被投资者押注为"最可能先盈亏平衡的顶级AI实验室"（预计2028年），商业化路径比OpenAI更清晰；Claude在企业级可信度方面领先，Fortune 10中8家使用Claude。</p>
+          </div>
+          <div class="fact-col">
+            <h4>影响与行动</h4>
+            <p>AI顶层实验室估值已远超传统VC框架，普通机构只能通过次级市场参与。对创业公司的启示：企业级AI工具（尤其编程/法律/医疗）是当前最可变现的赛道，Claude Code的GTM路径值得学习。</p>
+          </div>
+        </div>
+
+        <button class="expand-btn" onclick="toggleExpand(this)">💡 创业灵感 ▾</button>
+        <div class="expand-content">
+          <div class="startup-card">
+            <strong>做什么：</strong>垂直行业Claude Code竞品——法律/医疗/金融领域专属AI编程助手
+            <strong>切入点：</strong>Claude Code证明编程AI有2.5B ARR且每月翻倍，但通用模型无法满足HIPAA/GDPR合规场景；做私有部署+合规审计的垂直版本
+            <strong>为什么现在：</strong>Anthropic融资说明赛道价值得到顶级资本验证，垂直化是差异化切入的唯一可行路径，合规壁垒高、客单价高
+          </div>
+        </div>
+      </div>
+
+      <!-- News 4 -->
+      <div class="news-item">
+        <div class="news-header">
+          <span class="score-badge">8.9</span>
+          <div>
+            <div class="news-title">
+              <a href="https://techcrunch.com/2026/02/23/with-ai-investor-loyalty-is-almost-dead-at-least-a-dozen-openai-vcs-now-also-back-anthropic/" target="_blank">
+                AI投资者忠诚度瓦解：超12家OpenAI VC同时投了Anthropic，BlackRock越过OpenAI董事会成员直接参投
+              </a>
+            </div>
+            <div class="source-tag">TechCrunch · 2026.02.23</div>
+          </div>
+        </div>
+        <div class="fact-grid">
+          <div class="fact-col">
+            <h4>What</h4>
+            <p>至少12家OpenAI直接投资者（包括Founders Fund、Iconiq、Sequoia）同时参与Anthropic $300亿融资；BlackRock旗下基金参投Anthropic，而其高管坐在OpenAI董事会。</p>
+          </div>
+          <div class="fact-col">
+            <h4>How</h4>
+            <p>AI公司融资规模太大（$40B、$30B），单一投资者无法独吞；同时AI头部公司均有IPO预期，VC需要通过"两头下注"降低押注单一公司的风险。</p>
+          </div>
+          <div class="fact-col">
+            <h4>Why</h4>
+            <p>传统VC"不投竞品"惯例正在AI领域瓦解；核心逻辑是：AI的潜在回报如此巨大，机构已无法承受押注错误的机会成本，投资组合管理逻辑超越创始人忠诚度。</p>
+          </div>
+          <div class="fact-col">
+            <h4>影响与行动</h4>
+            <p>对于中早期AI创业公司：头部VC不再局限于"选一家"，意味着更多融资机会；同时也说明AI头部集中度极高，B轮以下公司仍面临严峻的资源竞争。</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ====== 板块4: 技术突破 ====== -->
+  <div class="section s-tech">
+    <button class="section-toggle" onclick="toggleSection(this)">
+      <div class="section-header">
+        <span class="section-icon">🚀</span>
+        <div>
+          <div class="section-label">BREAKTHROUGH</div>
+          <div class="section-title">技术突破 <span class="count-pill">2</span></div>
+        </div>
+      </div>
+      <span class="chevron">▼</span>
+    </button>
+    <div class="section-body">
+
+      <!-- News 5 -->
+      <div class="news-item">
+        <div class="news-header">
+          <span class="score-badge">9.1</span>
+          <div>
+            <div class="news-title">
+              <a href="https://creati.ai/ai-news/2026-02-12/chinese-ai-firms-race-new-models-deepseek/" target="_blank">
+                智谱GLM-5（745B参数）全程基于华为昇腾训练，首次证明中国可完全脱离英伟达训练前沿模型
+              </a>
+            </div>
+            <div class="source-tag">Creati.ai / 智谱AI · 2026.02.12</div>
+          </div>
+        </div>
+        <div class="fact-grid">
+          <div class="fact-col">
+            <h4>What</h4>
+            <p>智谱AI发布GLM-5：745B参数MoE架构（44B激活），20万上下文，SWE-bench验证集达77.8%，完全基于华为昇腾芯片训练，港股IPO后市值涨近30%。</p>
+          </div>
+          <div class="fact-col">
+            <h4>How</h4>
+            <p>采用MIT协议开放权重，推理支持昇腾和Nvidia双栈，通过混合专家架构（MoE）在有限激活参数下保持前沿性能；内部基准声称逻辑推理和长上下文超越Google Gemini 3 Pro。</p>
+          </div>
+          <div class="fact-col">
+            <h4>Why</h4>
+            <p>GLM-5是中国AI硬件独立性的里程碑——745B级别模型首次100%在国产芯片上完成训练，直接回应"中国AI受芯片出口管制制约"的核心担忧，也是"华为昇腾够用了"的实证。</p>
+          </div>
+          <div class="fact-col">
+            <h4>影响与行动</h4>
+            <p>国内AI模型供应商评估算力方案时，昇腾正式具备"可选项"而非"退而求其次"的地位；对华为昇腾生态（硬件、推理框架、配套软件）投资价值大幅提升。</p>
+          </div>
+        </div>
+
+        <button class="expand-btn" onclick="toggleExpand(this)">📈 股票联动 ▾</button>
+        <div class="expand-content">
+          <div class="stock-card">
+            <h5>【A股强关联标的】中科曙光(603019) 综合分4.1分 🔴</h5>
+            <div class="stock-score-label">评分明细：</div>
+            <div class="stock-score-item">• Logic(逻辑链): 5/5 — 国内最大AI服务器整机厂商，昇腾服务器核心集成商，GLM-5训练成功直接证明昇腾商业价值，扩大中科曙光订单能见度</div>
+            <div class="stock-score-item">• Timing(时效): 4/5 — 智谱AI是其重要客户，模型发布节点有订单公告预期</div>
+            <div class="stock-score-item">• Certainty(确定性): 4/5 — 国内政策强力支持国产算力替代，订单有保障</div>
+            <div class="stock-score-item">• Position(地位): 4/5 — AI服务器+存储设备双重受益，产业链地位核心</div>
+            <div class="stock-score-item">• Linkage(关联度): 4/5 — 直接下游受益，昇腾出货放量立竿见影</div>
+            <div class="stock-logic">
+              GLM-5验证了华为昇腾的"前沿模型训练可行性"，这是国产AI芯片替代叙事中缺失的最后一块拼图。中科曙光作为集成商，每一台昇腾AI服务器的出货都对应其收入，随昇腾生态扩张直接受益。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- News 6 -->
+      <div class="news-item">
+        <div class="news-header">
+          <span class="score-badge">8.8</span>
+          <div>
+            <div class="news-title">
+              <a href="https://radicaldatascience.wordpress.com/2026/02/20/ai-news-briefs-bulletin-board-for-february-2026/" target="_blank">
+                Gemini 3.1 Pro ARC-AGI-2基准分达77.1%，较上代翻倍；文本扩散模型Mercury标志生成范式转变
+              </a>
+            </div>
+            <div class="source-tag">Google DeepMind / AI News Bulletin · 2026.02.19</div>
+          </div>
+        </div>
+        <div class="fact-grid">
+          <div class="fact-col">
+            <h4>What</h4>
+            <p>Google发布Gemini 3.1 Pro：ARC-AGI-2评分77.1%（前代37%，翻倍提升）；同期Inception Labs的文本扩散模型Mercury挑战自回归范式，在编程任务上实现更快生成速度。</p>
+          </div>
+          <div class="fact-col">
+            <h4>How</h4>
+            <p>Gemini 3.1 Pro在核心推理架构上做了大幅改进（细节未公开），实现ARC-AGI-2能力跨越；Mercury基于扩散方法生成文本：先生成噪声，逐步去噪，允许并行生成而非逐Token。</p>
+          </div>
+          <div class="fact-col">
+            <h4>Why</h4>
+            <p>ARC-AGI-2被设计为"无法靠记忆解决"的抽象推理测试，77.1%意味着AI的抽象逻辑能力接近人类水平；文本扩散模型则可能彻底改变推理速度与成本的天花板。</p>
+          </div>
+          <div class="fact-col">
+            <h4>影响与行动</h4>
+            <p>模型性能竞赛进入"推理能力比拼"新阶段，创业公司需要重新评估：在哪些场景下推理深度（思维链）比生成速度更重要？文本扩散或在To C实时对话场景颠覆现有LLM应用。</p>
+          </div>
+        </div>
+
+        <button class="expand-btn" onclick="toggleExpand(this)">💡 创业灵感 ▾</button>
+        <div class="expand-content">
+          <div class="startup-card">
+            <strong>做什么：</strong>基于文本扩散模型（Mercury等）构建实时AI对话/辅助写作SaaS
+            <strong>切入点：</strong>文本扩散模型生成速度远高于自回归模型，在实时客服、游戏NPC对话、低延迟会议摘要等场景具有天然优势
+            <strong>为什么现在：</strong>Mercury刚开放API，生态尚未成熟，先发可建立基于新范式的技术壁垒，避免与现有GPT/Claude应用正面竞争
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ====== 板块5: 产品上线 ====== -->
+  <div class="section s-product">
+    <button class="section-toggle" onclick="toggleSection(this)">
+      <div class="section-header">
+        <span class="section-icon">✨</span>
+        <div>
+          <div class="section-label">PRODUCT</div>
+          <div class="section-title">产品上线 <span class="count-pill">2</span></div>
+        </div>
+      </div>
+      <span class="chevron">▼</span>
+    </button>
+    <div class="section-body">
+
+      <!-- News 7 -->
+      <div class="news-item">
+        <div class="news-header">
+          <span class="score-badge">9.0</span>
+          <div>
+            <div class="news-title">
+              <a href="https://manifold.markets/Bayesian/when-will-deepseek-release-v4" target="_blank">
+                DeepSeek V4正式上线：百万Token上下文+编程专项强化，美方指控其违规使用Blackwell芯片训练
+              </a>
+            </div>
+            <div class="source-tag">Manifold Markets / Reuters · 2026.02.17</div>
+          </div>
+        </div>
+        <div class="fact-grid">
+          <div class="fact-col">
+            <h4>What</h4>
+            <p>DeepSeek V4于2月17日（农历新年）正式向公众开放，通过Web/App及API（deepseek-v4）可访问；主打百万Token超长上下文窗口与极强代码推理能力，开权重发布。</p>
+          </div>
+          <div class="fact-col">
+            <h4>How</h4>
+            <p>V4集成三项架构创新：mHC（流形约束超连接，训练稳定性大幅提升）、Engram记忆（O(1)静态知识检索，分离推理与记忆）、稀疏注意力（上下文窗口扩展至1M Token、算力降低50%）。</p>
+          </div>
+          <div class="fact-col">
+            <h4>Why</h4>
+            <p>美国政府同期指控DeepSeek V4训练使用了被禁Blackwell芯片（位于内蒙古数据中心）；若属实，将引发中美AI出口管制的新一轮对抗升级，影响整个中国AI产业链合规。</p>
+          </div>
+          <div class="fact-col">
+            <h4>影响与行动</h4>
+            <p>1M Token代码仓库分析能力已落地，开发者可直接使用——整个repo放入上下文进行重构/迁移/Debug。国内可部署开权重模型，成本极低，是企业级代码审计场景的重要工具。</p>
+          </div>
+        </div>
+
+        <button class="expand-btn" onclick="toggleExpand(this)">💡 创业灵感 ▾</button>
+        <div class="expand-content">
+          <div class="startup-card">
+            <strong>做什么：</strong>基于DeepSeek V4百万Token上下文的代码迁移/遗留系统治理SaaS
+            <strong>切入点：</strong>企业存在大量COBOL/Java旧系统，过去无法被AI整体分析；V4的1M上下文首次使"整个老系统一次性读入并生成迁移方案"成为可能
+            <strong>为什么现在：</strong>V4开权重可私有部署，合规风险低；遗留系统治理市场规模巨大且客单价极高，是AI工具切入企业最有说服力的ROI场景之一
+          </div>
+        </div>
+      </div>
+
+      <!-- News 8 -->
+      <div class="news-item">
+        <div class="news-header">
+          <span class="score-badge">8.5</span>
+          <div>
+            <div class="news-title">
+              <a href="https://www.marketingprofs.com/opinions/2026/54328/ai-update-february-20-2026-ai-news-and-views-from-the-past-week" target="_blank">
+                Google AI Mode商业化：在AI对话中嵌入购物广告，日活用户7500万；ChatGPT日处理数十亿查询但引流不足Google的1%
+              </a>
+            </div>
+            <div class="source-tag">MarketingProfs / Google · 2026.02.20</div>
+          </div>
+        </div>
+        <div class="fact-grid">
+          <div class="fact-col">
+            <h4>What</h4>
+            <p>Google AI Mode在对话式搜索中推出购物广告格式，通过Universal Commerce Protocol整合结账；AI Mode日活用户已达7500万。LinkedIn同期报告非品牌流量下降60%、被迫放弃传统SEO。</p>
+          </div>
+          <div class="fact-col">
+            <h4>How</h4>
+            <p>Google利用AI Mode长对话提供更精准的意图信号（查询更长、更具体），将广告植入商品发现关键节点；ChatGPT虽有数十亿日查询但极少外链，形成完全不同的流量模型。</p>
+          </div>
+          <div class="fact-col">
+            <h4>Why</h4>
+            <p>对话式AI正在重构互联网流量分配：Google通过AI广告保住变现护城河；ChatGPT的"封闭生态"使外部网站几乎无法获得引流。对于内容网站而言这是生死威胁。</p>
+          </div>
+          <div class="fact-col">
+            <h4>影响与行动</h4>
+            <p>创业公司需要在AI搜索中建立"被引用"的策略（AI SEO），而非传统的点击获取；B2B品牌需要重新思考内容营销：目标从"被搜到"变为"被AI引用"。</p>
+          </div>
+        </div>
+
+        <button class="expand-btn" onclick="toggleExpand(this)">💡 创业灵感 ▾</button>
+        <div class="expand-content">
+          <div class="startup-card">
+            <strong>做什么：</strong>"AI SEO"SaaS——帮助品牌/内容站在ChatGPT、Claude、Gemini AI Mode中被引用和推荐
+            <strong>切入点：</strong>LinkedIn等平台已因AI搜索流失60%引流；现有SEO工具无法优化"AI引用"这一新维度，市场空白明显
+            <strong>为什么现在：</strong>Google AI Mode商业化意味着这一趋势将加速；ChatGPT日查询数十亿但几乎不外链，帮助企业"被AI提及"的价值将超过传统SEO
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ====== 板块6: 教育资讯 ====== -->
+  <div class="section s-edu">
+    <button class="section-toggle" onclick="toggleSection(this)">
+      <div class="section-header">
+        <span class="section-icon">🎓</span>
+        <div>
+          <div class="section-label">EDUCATION</div>
+          <div class="section-title">教育资讯 <span class="count-pill">1</span></div>
+        </div>
+      </div>
+      <span class="chevron">▼</span>
+    </button>
+    <div class="section-body">
+
+      <!-- News 9 -->
+      <div class="news-item">
+        <div class="news-header">
+          <span class="score-badge">8.6</span>
+          <div>
+            <div class="news-title">
+              <a href="https://techcrunch.com/2026/01/02/in-2026-ai-will-move-from-hype-to-pragmatism/" target="_blank">
+                TechCrunch年度深度：2026年AI从炒作走向实用——SLM微调、世界模型、MCP标准化成三大核心趋势
+              </a>
+            </div>
+            <div class="source-tag">TechCrunch · 2026.01.02（本周持续热读）</div>
+          </div>
+        </div>
+        <div class="fact-grid">
+          <div class="fact-col">
+            <h4>What</h4>
+            <p>专家共识：2026年AI进入"实用化年"——微调小型语言模型（SLM）取代通用大模型在企业落地，MCP成为Agent连接外部工具的USB-C标准，世界模型（World Model）开始商业化。</p>
+          </div>
+          <div class="fact-col">
+            <h4>How</h4>
+            <p>SLM微调优势：同等精度下成本和延迟更低；MCP被Anthropic捐给Linux基金会/新设Agentic AI Foundation，OpenAI/Google已公开拥抱；Fei-Fei Li的World Labs推出首个商用世界模型Marble。</p>
+          </div>
+          <div class="fact-col">
+            <h4>Why</h4>
+            <p>Scaling Law边际效益递减，行业共识转向：更好的后训练技术 > 更大的模型；MCP解决了Agent无法可靠调用外部工具的根本问题；世界模型是从"语言智能"到"物理世界智能"的桥梁。</p>
+          </div>
+          <div class="fact-col">
+            <h4>影响与行动</h4>
+            <p>创业者方向：(1)基于SLM微调的垂直行业解决方案；(2)MCP Server市场——为各类B端系统（ERP/CRM/数据库）提供标准化AI接口；(3)世界模型在具身智能/机器人/仿真领域的应用。</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- ====== 底部统计卡片 ====== -->
+<div class="stats-footer">
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-number">9</div>
+      <div class="stat-label">精选篇数</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">50+</div>
+      <div class="stat-label">信源数量</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">6</div>
+      <div class="stat-label">核心板块</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">4</div>
+      <div class="stat-label">股票标的</div>
+    </div>
+  </div>
+  <div class="footer-credit">Generated by AI洋同学实验室 · AI Daily Intelligence</div>
+</div>
+
+<script>
+  function toggleSection(btn) {
+    const section = btn.closest('.section');
+    section.classList.toggle('open');
+  }
+
+  function toggleExpand(btn) {
+    const content = btn.nextElementSibling;
+    content.classList.toggle('open');
+    const arrow = btn.textContent.endsWith('▾') ? '▸' : '▾';
+    btn.textContent = btn.textContent.slice(0, -1) + arrow;
+  }
+</script>
+
+</body>
+</html>
